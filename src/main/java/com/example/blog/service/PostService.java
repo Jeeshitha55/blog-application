@@ -154,7 +154,6 @@ public class PostService {
             List<Long> tagIds,
             LocalDateTime startDate,
             LocalDateTime endDate,
-          //  String filterType,
             Pageable pageable) {
 
         return postRepository.findAll(
@@ -164,7 +163,7 @@ public class PostService {
                         tagIds,
                         startDate,
                         endDate
-                      //  filterType
+
                 ),
                 pageable
         );

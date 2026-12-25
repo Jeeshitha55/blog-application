@@ -61,7 +61,6 @@ public class PostController {
             @RequestParam(required = false) String startDate,
             @RequestParam(required = false) String endDate,
             @RequestParam(defaultValue = "newest") String sort,
-//            @RequestParam(defaultValue = "AND") String filterType,
             Model model) {
 
 
@@ -92,7 +91,6 @@ public class PostController {
                 tagIds,
                 start,
                 end,
-             //   filterType,
                 pageable
         );
 

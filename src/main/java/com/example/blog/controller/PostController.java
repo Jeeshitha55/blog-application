@@ -10,7 +10,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import java.util.stream.Collectors;
 import com.example.blog.entity.Tags;
 import com.example.blog.service.CommentService;
 import com.example.blog.entity.Comment;
@@ -62,7 +61,7 @@ public class PostController {
             @RequestParam(required = false) String startDate,
             @RequestParam(required = false) String endDate,
             @RequestParam(defaultValue = "newest") String sort,
-            @RequestParam(defaultValue = "AND") String filterType,
+//            @RequestParam(defaultValue = "AND") String filterType,
             Model model) {
 
 
@@ -93,7 +92,7 @@ public class PostController {
                 tagIds,
                 start,
                 end,
-                filterType,
+             //   filterType,
                 pageable
         );
 

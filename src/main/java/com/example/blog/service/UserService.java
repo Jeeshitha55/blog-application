@@ -36,12 +36,12 @@ public class UserService {
 
         User savedUser = userRepository.save(user);
 
-        System.out.println("========== REGISTRATION DEBUG ==========");
-        System.out.println("User saved successfully!");
-        System.out.println("User ID: " + savedUser.getId());
-        System.out.println("User Email: " + savedUser.getEmail());
-        System.out.println("User Role: " + savedUser.getRole());
-        System.out.println("========================================");
+//        System.out.println("========== REGISTRATION DEBUG ==========");
+//        System.out.println("User saved successfully!");
+//        System.out.println("User ID: " + savedUser.getId());
+//        System.out.println("User Email: " + savedUser.getEmail());
+//        System.out.println("User Role: " + savedUser.getRole());
+//        System.out.println("========================================");
 
         return savedUser;
     }

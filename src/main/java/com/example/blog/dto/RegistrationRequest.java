@@ -46,3 +46,4 @@ public class RegistrationRequest {
         this.password = password;
     }
 }
+

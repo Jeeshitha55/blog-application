@@ -18,8 +18,9 @@ public class PostSpecification {
             String author,
             List<Long> tagIds,
             LocalDateTime startDate,
-            LocalDateTime endDate,
-            String filterType) {
+            LocalDateTime endDate
+          //  String filterType
+    ) {
 
         return (root, query, cb) -> {
             query.distinct(true);
@@ -91,11 +92,11 @@ public class PostSpecification {
             if (predicates.isEmpty()) {
                 return cb.conjunction();
             }
-            if ("OR".equalsIgnoreCase(filterType)) {
-                return cb.or(
-                        predicates.toArray(new Predicate[0])
-                );
-            }
+//            if ("OR".equalsIgnoreCase(filterType)) {
+//                return cb.or(
+//                        predicates.toArray(new Predicate[0])
+//                );
+//            }
             return cb.and(
                     predicates.toArray(new Predicate[0])
             );

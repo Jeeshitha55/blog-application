@@ -85,6 +85,7 @@ public class SecurityConfig {
 //
 
         .logout(logout -> logout.permitAll())
+
                 .exceptionHandling(exception -> exception
                         .accessDeniedPage("/access-denied")
                 );

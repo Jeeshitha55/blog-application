@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - My Blog Application</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #333333;
+        }
+
+        .page-wrapper {
+            max-width: 950px;
+            min-height: 650px;
+            margin: 25px auto;
+            padding: 25px;
+            border: none;
+        }
+
+        .register-container {
+            width: 320px;
+            margin: 65px auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #999999;
+            border-radius: 3px;
+            font-size: 14px;
+            background: #ffffff;
+        }
+
+        input:focus {
+            outline: 2px solid #80bdff;
+            border-color: #007bff;
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            margin-top: 8px;
+            border: 1px solid #999999;
+            border-radius: 3px;
+            background: #ffffff;
+            color: #333333;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #eeeeee;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .register-link {
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <div class="register-container">
+
+        <h2>Create Account</h2>
+
+        <p th:if="${successMessage}"
+           th:text="${successMessage}"
+           style="color: green;">
+        </p>
+
+        <p th:if="${errorMessage}"
+           th:text="${errorMessage}"
+           style="color: red;">
+        </p>
+
+        <form th:action="@{/register}" method="post">
+
+            <div class="form-group">
+                <input type="text"
+                       name="name"
+                       placeholder="Name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <input type="email"
+                       name="email"
+                       placeholder="Email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <input type="password"
+                       name="password"
+                       placeholder="Password"
+                       required>
+            </div>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p class="register-link">
+            Already have an account?
+            <a th:href="@{/login}">Login</a>
+        </p>
+
+    </div>
+</div>
+</body>
+</html>

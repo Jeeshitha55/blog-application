@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Denied</title>
+</head>
+<body>
+
+<h1>403 - Access Denied!</h1>
+
+<h2>Sorry! You cannot perform this action.</h2>
+
+<p th:text="${message}">
+    You cannot edit or delete this content because you are not the owner.
+</p>
+
+<a href="javascript:history.back()">  Go Back </a>
+
+</body>
+</html>

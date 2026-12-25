@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Times New Roman", serif;
+            font-size: 16px;
+            background: #ffffff;
+            color: #222222;
+        }
+
+        .page-container {
+            max-width: 950px;
+            width: 90%;
+            margin: 35px auto;
+        }
+
+        /* Blog post */
+
+        .post-section {
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 20px;
+            color: #3366cc;
+        }
+
+        h2 {
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 19px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .post-info {
+            font-size: 15px;
+            color: #444444;
+            line-height: 1.5;
+        }
+
+        .post-info p {
+            margin-bottom: 12px;
+        }
+
+        .post-content {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 18px 0;
+            white-space: pre-wrap;
+        }
+
+        /* Tags */
+
+        .tags {
+            margin-top: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 4px 5px 4px 0;
+            background: #eeeeee;
+            color: #333333;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        /* Action links */
+
+        .action-links {
+            margin-top: 15px;
+        }
+
+        .action-links a,
+        .back-link {
+            color: #3366cc;
+            font-size: 15px;
+            text-decoration: none;
+            margin-right: 12px;
+        }
+
+        .action-links a:hover,
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Comments */
+
+        .comments-section {
+            border-top: 1px solid #cccccc;
+            padding-top: 22px;
+            margin-top: 30px;
+        }
+
+        .comment-card {
+            padding: 12px 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .comment-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .comment-card p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Comment form */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 15px;
+            font-weight: normal;
+            color: #333333;
+        }
+
+        input,
+        textarea {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #aaaaaa;
+            border-radius: 3px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #333333;
+            background: #ffffff;
+        }
+
+        input {
+            height: 40px;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #777777;
+        }
+
+        /* Buttons */
+
+        button {
+            padding: 9px 17px;
+            background: #ffffff;
+            color: #3366cc;
+            border: 1px solid #aaaaaa;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #eeeeee;
+        }
+
+        /* Back link */
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 600px) {
+
+            .page-container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-container">
+
+    <!-- Blog Post -->
+    <section class="post-section">
+
+        <h1 th:text="${post.title}">Post Title</h1>
+
+        <div class="post-info">
+            <p>
+                <strong>Author:</strong>
+                <span th:text="${post.author}"></span>
+            </p>
+
+            <p>
+                <strong>Published At:</strong>
+                <span th:text="${post.publishedAt}"></span>
+            </p>
+
+            <p>
+                <strong>Total Comments:</strong>
+                <span th:text="${commentCount}">0</span>
+            </p>
+        </div>
+        <h3>Content</h3>
+        <div class="post-content"
+             th:text="${post.content}">
+        </div>
+
+        <div class="tags">
+            <h3>Tags</h3>
+
+            <span class="tag"
+                  th:each="tag : ${post.tags}"
+                  th:text="${tag.name}">
+            </span>
+        </div>
+
+        <div class="action-links">
+            <a th:href="@{/posts/{id}/edit(id=${post.id})}">
+                Edit Post
+            </a>
+        </div>
+
+    </section>
+    <!-- Comments -->
+    <section class="comments-section">
+
+        <h2>Comments</h2>
+
+        <div th:if="${#lists.isEmpty(comments)}">
+            <p>No comments yet. Be the first to comment!</p>
+        </div>
+        <div th:each="comment : ${comments}"
+             class="comment-card">
+
+            <h3 th:text="${comment.name}">Commenter Name</h3>
+
+            <p th:text="${comment.comment}"></p>
+
+            <div class="action-links">
+
+                <!-- Edit: Admin or Comment Author -->
+                <a th:if="${#authentication.authorities.?[authority == 'ROLE_ADMIN'].size() > 0
+        or (#authentication.name != 'anonymousUser'
+        and #authentication.name == comment.email)}"
+                   th:href="@{/posts/comments/{id}/edit(id=${comment.id})}">
+
+                    Edit Comment
+                </a>
+
+
+                <!-- Delete: Admin, Comment Author or Post Owner -->
+                <form th:if="${#authentication.authorities.?[authority == 'ROLE_ADMIN'].size() > 0
+        or (#authentication.name != 'anonymousUser'
+        and ( #authentication.name == comment.email
+        or (post.createdBy != null
+        and #authentication.name == post.createdBy.email)))}"
+
+                      th:action="@{/posts/comments/{commentId}/delete(commentId=${comment.id})}"
+                      method="post"
+                      style="display:inline;">
+
+                    <input type="hidden"
+                           name="postId"
+                           th:value="${post.id}">
+
+                    <button type="submit"
+                            onclick="return confirm('Are you sure you want to delete this comment?')">
+
+                        Delete Comment
+
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Add Comment -->
+    <section class="comments-section">
+
+        <h2>Leave a Comment</h2>
+
+        <form th:action="@{/posts/{id}/comments(id=${post.id})}"
+              th:object="${commentForm}"
+              method="post">
+
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text"
+                       id="name"
+                       th:field="*{name}"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email"
+                       id="email"
+                       th:field="*{email}"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+            <div class="form-group">
+                <label for="comment">Your Comment</label>
+                <textarea id="comment"
+                          th:field="*{comment}"
+                          placeholder="Write your comment here..."
+                          required></textarea>
+            </div>
+            <button type="submit">Submit Comment</button>
+        </form>
+    </section>
+    <a class="back-link" th:href="@{/posts}">
+        Back to All Posts
+    </a>
+</div>
+</body>
+</html>
+
